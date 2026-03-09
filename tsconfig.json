@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/contracts" },
+    { "path": "./packages/sim-server" },
+    { "path": "./packages/agent-cli" }
+  ]
+}

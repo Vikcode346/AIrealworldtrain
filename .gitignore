@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+output/
+runs/
+packages/observer-web/.vite/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

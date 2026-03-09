@@ -1,0 +1,39 @@
+{
+  "name": "industrial-robotics-training-game",
+  "version": "0.1.0",
+  "description": "Local-first 3D industrial robotics training game with an authoritative simulation server, AI agent CLI, and browser observer.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @training/contracts && npm run build -w @training/sim-server && npm run build -w @training/agent-cli && npm run build -w @training/observer-web",
+    "test": "npm run test -w @training/sim-server && npm run test -w @training/agent-cli",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:observer\"",
+    "dev:server": "npm run build -w @training/contracts && npm run dev -w @training/sim-server",
+    "dev:observer": "npm run build -w @training/contracts && npm run dev -w @training/observer-web",
+    "dev:cli": "npm run build -w @training/contracts && npm run dev -w @training/agent-cli",
+    "cli": "npm run start -w @training/agent-cli --",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.2.0",
+    "playwright": "^1.58.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.2"
+  },
+  "keywords": [
+    "robotics",
+    "simulation",
+    "threejs",
+    "ai-agents",
+    "typescript",
+    "training"
+  ]
+}

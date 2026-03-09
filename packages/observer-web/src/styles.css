@@ -1,0 +1,271 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  font-family: "Space Grotesk", sans-serif;
+  color: #132029;
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 122, 0.38), transparent 32%),
+    linear-gradient(135deg, #efe5d1 0%, #dbe8ef 55%, #d8efe3 100%);
+  --panel: rgba(255, 252, 246, 0.88);
+  --panel-border: rgba(23, 41, 49, 0.12);
+  --accent: #c96b2c;
+  --ink-soft: #53636d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  background: #143146;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4461;
+}
+
+input {
+  width: 100%;
+  margin-top: 0.4rem;
+  border: 1px solid rgba(19, 32, 41, 0.16);
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hero-strip,
+.info-card,
+.stage-panel {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 16px 50px rgba(42, 51, 55, 0.08);
+}
+
+.hero-strip {
+  border-radius: 1.8rem;
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.hero-strip h1,
+.panel-header h2 {
+  margin: 0.25rem 0;
+}
+
+.lede {
+  max-width: 52rem;
+  color: var(--ink-soft);
+}
+
+.eyebrow,
+.panel-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--accent);
+}
+
+.connection-card {
+  min-width: min(100%, 20rem);
+}
+
+.pill {
+  margin-top: 0.7rem;
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+}
+
+.pill-open {
+  background: rgba(53, 141, 110, 0.14);
+  color: #2e7a61;
+}
+
+.pill-connecting {
+  background: rgba(214, 151, 75, 0.18);
+  color: #8d5d18;
+}
+
+.pill-closed {
+  background: rgba(168, 73, 58, 0.14);
+  color: #8f3d2d;
+}
+
+.board-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(21rem, 0.9fr);
+  gap: 1.25rem;
+}
+
+.stage-panel,
+.info-card {
+  border-radius: 1.6rem;
+}
+
+.stage-panel {
+  padding: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.canvas-shell {
+  height: 70vh;
+  min-height: 32rem;
+  border-radius: 1.3rem;
+  overflow: hidden;
+  border: 1px solid rgba(19, 32, 41, 0.1);
+}
+
+.sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.info-card {
+  padding: 1rem 1.05rem;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.metric-grid article,
+.robot-card,
+.task-card,
+.summary-card {
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(19, 32, 41, 0.08);
+  padding: 0.9rem;
+}
+
+.metric-grid span,
+.robot-card span,
+.task-card span,
+.summary-card span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.robot-list,
+.task-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.robot-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.task-complete {
+  border-color: rgba(55, 123, 95, 0.28);
+}
+
+.task-active {
+  border-color: rgba(201, 107, 44, 0.28);
+}
+
+.task-failed {
+  border-color: rgba(168, 73, 58, 0.3);
+}
+
+.log-card {
+  min-height: 13rem;
+}
+
+.log-stream {
+  display: grid;
+  gap: 0.55rem;
+  max-height: 13rem;
+  overflow: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+}
+
+.log-stream p {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.empty-copy {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1080px) {
+  .board-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-shell {
+    height: 56vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 0.8rem;
+  }
+
+  .hero-strip,
+  .panel-header,
+  .robot-card {
+    flex-direction: column;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
